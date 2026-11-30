@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study Planner</title>
+  <title>Cladar Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-page: #F5F5F7;
       --bg-card: #FFFFFF;
       --bg-secondary: #F2F2F7;
       --bg-hover: #FAFAFC;
-      --bg-glass: rgba(255, 255, 255, 0.82);
+      --bg-glass: rgba(255, 255, 255, 0.85);
       --text-primary: #1D1D1F;
       --text-secondary: #6E6E73;
       --text-tertiary: #8E8E93;
@@ -22,10 +26,6 @@
       --accent-red: #FF3B30;
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -34,7 +34,7 @@
         --bg-card: #1C1C1E;
         --bg-secondary: #2C2C2E;
         --bg-hover: #242426;
-        --bg-glass: rgba(28, 28, 30, 0.82);
+        --bg-glass: rgba(28, 28, 30, 0.85);
         --text-primary: #F5F5F7;
         --text-secondary: #98989D;
         --text-tertiary: #636366;
@@ -51,342 +51,42 @@
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      font-family: var(--font-sans);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.45;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      overflow-x: hidden;
     }
 
-    /* Top Glass Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+    .glass-header {
       background: var(--bg-glass);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 16px 24px;
     }
 
-    .header-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .title-group h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .title-group p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Apple-style Buttons */
-    button, .btn {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 7px 14px;
-      border-radius: 980px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
-      user-select: none;
-    }
-
-    .btn-primary {
-      background-color: var(--accent-blue);
-      color: #FFFFFF;
-    }
-    .btn-primary:hover {
-      background-color: var(--accent-blue-hover);
-      transform: translateY(-0.5px);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
-    }
-    .btn-secondary:hover {
-      background-color: var(--border-subtle);
-    }
-
-    .btn-danger-subtle {
-      background: transparent;
-      color: var(--text-tertiary);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-    .btn-danger-subtle:hover {
-      color: var(--accent-red);
-      background: rgba(255, 59, 48, 0.1);
-    }
-
-    /* Main Container */
-    main {
-      flex: 1;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    /* Stats Pill Bar */
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stats-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .stat-pill {
+    .card-surface {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 980px;
-      padding: 5px 12px;
-      font-size: 12px;
-      color: var(--text-secondary);
       box-shadow: var(--shadow-sm);
     }
 
-    .stat-pill strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Table Card */
-    .table-wrapper {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-sm);
-      overflow-x: auto;
-      position: relative;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      min-width: 820px;
-    }
-
-    th, td {
-      border-bottom: 1px solid var(--border-subtle);
-      border-right: 1px solid var(--border-subtle);
-      vertical-align: top;
-      text-align: left;
-    }
-
-    th:last-child, td:last-child {
-      border-right: none;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Sticky Header & First Column */
-    thead th {
+    .secondary-surface {
       background: var(--bg-secondary);
-      padding: 12px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      position: sticky;
-      top: 0;
-      z-index: 10;
     }
 
-    thead th:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 20;
-      width: 165px;
-      min-width: 165px;
-      border-right: 1px solid var(--border-strong);
-    }
-
-    tbody td:first-child {
-      position: sticky;
-      left: 0;
-      z-index: 5;
-      background: var(--bg-card);
-      width: 165px;
-      min-width: 165px;
-      padding: 12px 14px;
-      border-right: 1px solid var(--border-strong);
-    }
-
-    tbody tr:hover td:first-child {
-      background: var(--bg-hover);
-    }
-
-    /* Discipline Header */
-    .col-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 210px;
-    }
-
-    .col-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .color-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .col-title-input {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 3px 6px;
-      border-radius: 6px;
-      width: 100%;
-    }
-
-    .col-title-input:hover, .col-title-input:focus {
-      background: var(--bg-card);
-      border-color: var(--border-strong);
-      outline: none;
-    }
-
-    /* Date Cell */
-    .date-cell-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .date-row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
-    .date-input {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 2px 4px;
-      border-radius: 6px;
-      width: 118px;
-    }
-
-    .date-input:hover, .date-input:focus {
-      background: var(--bg-secondary);
-      border-color: var(--border-strong);
-      outline: none;
-    }
-
-    .date-weekday {
-      font-size: 11px;
-      color: var(--text-secondary);
-      text-transform: capitalize;
-      padding-left: 4px;
-    }
-
-    /* Task Cell */
-    .task-cell {
-      padding: 10px 12px;
-      min-width: 210px;
-      transition: background 0.15s ease;
-    }
-
-    .task-cell:hover {
-      background: var(--bg-hover);
-    }
-
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .task-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      background: var(--bg-secondary);
-      padding: 6px 8px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      transition: opacity 0.15s ease;
-    }
-
-    .task-item.done {
-      opacity: 0.55;
-    }
-
-    .task-item.done .task-text {
-      text-decoration: line-through;
-      color: var(--text-secondary);
-    }
-
-    /* iOS Circular Checkbox */
+    /* Custom iOS Circular Checkbox */
     .task-checkbox {
       appearance: none;
       -webkit-appearance: none;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       border: 1.5px solid var(--text-tertiary);
-      margin-top: 1px;
+      margin-top: 2px;
       flex-shrink: 0;
       cursor: pointer;
       display: grid;
@@ -408,176 +108,160 @@
       transform: rotate(-45deg) translate(0.5px, -0.5px);
     }
 
-    .task-text {
-      flex: 1;
-      word-break: break-word;
-      cursor: text;
+    /* Desktop Table vs Mobile Focused Column Layout */
+    @media (min-width: 768px) {
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        min-width: 780px;
+      }
+      thead th {
+        background: var(--bg-secondary);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--border-subtle);
+        border-right: 1px solid var(--border-subtle);
+      }
+      thead th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 20;
+        width: 170px;
+        min-width: 170px;
+        border-right: 1px solid var(--border-strong);
+      }
+      tbody td {
+        border-bottom: 1px solid var(--border-subtle);
+        border-right: 1px solid var(--border-subtle);
+        vertical-align: top;
+      }
+      tbody td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 5;
+        background: var(--bg-card);
+        width: 170px;
+        min-width: 170px;
+        border-right: 1px solid var(--border-strong);
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      th:last-child, td:last-child {
+        border-right: none;
+      }
     }
 
-    .task-del {
-      opacity: 0;
-      background: none;
-      border: none;
-      color: var(--text-tertiary);
-      padding: 0 3px;
-      font-size: 14px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .task-item:hover .task-del {
-      opacity: 1;
-    }
-
-    .task-del:hover {
-      color: var(--accent-red);
-    }
-
-    .add-task-input {
-      width: 100%;
-      background: transparent;
-      border: 1px dashed transparent;
-      border-radius: 6px;
-      padding: 4px 6px;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      color: var(--text-primary);
-      transition: all 0.15s ease;
-    }
-
-    .add-task-input::placeholder {
-      color: var(--text-tertiary);
-    }
-
-    .add-task-input:hover {
-      border-color: var(--border-strong);
-    }
-
-    .add-task-input:focus {
-      outline: none;
-      background: var(--bg-card);
-      border: 1px solid var(--accent-blue);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(4px);
-      display: none;
-      place-items: center;
-      z-index: 100;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: grid;
-    }
-
-    .modal {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-    }
-
-    .modal h2 {
-      font-size: 17px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .modal p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .form-group input {
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-page);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 14px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--text-primary);
-      color: var(--bg-card);
-      padding: 10px 18px;
-      border-radius: 980px;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+    /* Mobile: Zero horizontal scroll, wrapped layout with selected column */
+    @media (max-width: 767px) {
+      .table-wrapper {
+        overflow-x: visible;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        margin-bottom: 12px;
+        padding: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+      tbody td:first-child {
+        position: static;
+        background: transparent;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 0 0 10px 0;
+        margin-bottom: 10px;
+      }
+      tbody td.task-cell {
+        display: none;
+        padding: 0;
+        border: none;
+      }
+      tbody td.task-cell.mobile-active-col {
+        display: block;
+      }
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <div class="header-inner">
-      <div class="title-group">
-        <h1>Study Planner</h1>
-        <p>Pianificazione giornaliera per discipline e compiti</p>
+  <!-- Top Sticky Header -->
+  <header class="glass-header sticky top-0 z-40 px-4 py-3 md:px-6 md:py-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight">Cladar Planner</h1>
+        <p class="text-xs md:text-sm" style="color: var(--text-secondary);">Daily schedule &amp; task planner by subject</p>
       </div>
-      <div class="toolbar">
-        <button class="btn-primary" onclick="addSingleDate()">+ Aggiungi Data</button>
-        <button class="btn-secondary" onclick="openRangeModal()">+ Intervallo Date</button>
-        <button class="btn-secondary" onclick="addDiscipline()">+ Disciplina</button>
-        <button class="btn-secondary" onclick="exportJSON()">Esporta JSON</button>
-        <button class="btn-secondary" onclick="document.getElementById('importFile').click()">Importa JSON</button>
-        <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(event)" />
+
+      <!-- Toolbar with wrap -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="addSingleDate()" class="px-3.5 py-2 rounded-full text-xs md:text-sm font-medium text-white transition active:scale-95" style="background-color: var(--accent-blue);">
+          + Add Date
+        </button>
+        <button onclick="openRangeModal()" class="secondary-surface px-3.5 py-2 rounded-full text-xs md:text-sm font-medium border transition active:scale-95" style="border-color: var(--border-subtle);">
+          + Date Range
+        </button>
+        <button onclick="openAddSubjectModal()" class="secondary-surface px-3.5 py-2 rounded-full text-xs md:text-sm font-medium border transition active:scale-95" style="border-color: var(--border-subtle);">
+          + Subject
+        </button>
+        <button onclick="exportJSON()" class="secondary-surface px-3 py-2 rounded-full text-xs md:text-sm font-medium border transition active:scale-95" style="border-color: var(--border-subtle);">
+          Export JSON
+        </button>
+        <button onclick="document.getElementById('importFile').click()" class="secondary-surface px-3 py-2 rounded-full text-xs md:text-sm font-medium border transition active:scale-95" style="border-color: var(--border-subtle);">
+          Import JSON
+        </button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="stats-bar">
-      <div class="stats-pills" id="statsPills"></div>
-      <button class="btn-danger-subtle" onclick="resetDemoData()" title="Ripristina i dati iniziali">Ripristina esempio</button>
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-4 md:px-6 md:py-6">
+    
+    <!-- Stats & Reset Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div id="statsPills" class="flex flex-wrap gap-2"></div>
+      <button onclick="openConfirmModal('Reset Template', 'Are you sure you want to restore the default sample schedule? All current changes will be overwritten.', resetDemoData)" class="px-3 py-1.5 rounded-lg text-xs font-medium transition hover:opacity-80" style="color: var(--text-secondary);">
+        Reset Sample
+      </button>
     </div>
 
-    <div class="table-wrapper">
+    <!-- Mobile Subject Selector (Visible only on mobile < 768px) -->
+    <div id="mobileSubjectBar" class="md:hidden mb-4 card-surface rounded-2xl p-3">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">Selected Column</span>
+        <div class="flex items-center gap-1">
+          <button onclick="openRenameMobileSubject()" class="px-2.5 py-1 rounded-lg text-xs font-medium secondary-surface" title="Rename subject">
+            Rename
+          </button>
+          <button onclick="promptDeleteMobileSubject()" class="px-2.5 py-1 rounded-lg text-xs font-medium text-red-500 secondary-surface" title="Delete subject">
+            Delete
+          </button>
+        </div>
+      </div>
+      <!-- Wrapped Pill Selector for Subjects -->
+      <div id="mobileSubjectPills" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <!-- Schedule Table / Mobile Cards -->
+    <div class="table-wrapper card-surface rounded-2xl">
       <table id="plannerTable">
         <thead id="tableHead"></thead>
         <tbody id="tableBody"></tbody>
@@ -585,32 +269,63 @@
     </div>
   </main>
 
-  <!-- Modale Intervallo Date -->
-  <div class="modal-backdrop" id="rangeModal">
-    <div class="modal">
-      <h2>Genera intervallo di date</h2>
-      <p>Aggiungi automaticamente una riga per ogni giorno compreso tra le due date.</p>
-      <div class="form-group">
-        <label for="rangeStart">Data inizio</label>
-        <input type="date" id="rangeStart" />
+  <!-- Date Range Modal -->
+  <div id="rangeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div class="card-surface w-full max-w-md rounded-2xl p-5 shadow-xl">
+      <h2 class="text-lg font-semibold mb-1">Generate Date Range</h2>
+      <p class="text-xs mb-4" style="color: var(--text-secondary);">Automatically add one row for each day between the selected dates.</p>
+      <div class="space-y-3">
+        <div>
+          <label for="rangeStart" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Start Date</label>
+          <input type="date" id="rangeStart" class="w-full px-3 py-2 rounded-xl border text-sm" style="background: var(--bg-page); border-color: var(--border-strong);" />
+        </div>
+        <div>
+          <label for="rangeEnd" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">End Date</label>
+          <input type="date" id="rangeEnd" class="w-full px-3 py-2 rounded-xl border text-sm" style="background: var(--bg-page); border-color: var(--border-strong);" />
+        </div>
       </div>
-      <div class="form-group">
-        <label for="rangeEnd">Data fine</label>
-        <input type="date" id="rangeEnd" />
-      </div>
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="closeRangeModal()">Annulla</button>
-        <button class="btn-primary" onclick="generateDateRange()">Genera righe</button>
+      <div class="flex justify-end gap-2 mt-5">
+        <button onclick="closeModal('rangeModal')" class="secondary-surface px-4 py-2 rounded-full text-xs font-medium">Cancel</button>
+        <button onclick="generateDateRange()" class="px-4 py-2 rounded-full text-xs font-medium text-white" style="background-color: var(--accent-blue);">Generate Rows</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Add / Rename Subject Modal -->
+  <div id="subjectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div class="card-surface w-full max-w-md rounded-2xl p-5 shadow-xl">
+      <h2 id="subjectModalTitle" class="text-lg font-semibold mb-1">Add New Subject</h2>
+      <p id="subjectModalDesc" class="text-xs mb-4" style="color: var(--text-secondary);">Enter a title for this subject column.</p>
+      <div>
+        <label for="subjectNameInput" class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Subject Name</label>
+        <input type="text" id="subjectNameInput" placeholder="e.g., Literature, Biology, Project Alpha" class="w-full px-3 py-2 rounded-xl border text-sm" style="background: var(--bg-page); border-color: var(--border-strong);" onkeydown="if(event.key==='Enter') submitSubjectModal()" />
+      </div>
+      <div class="flex justify-end gap-2 mt-5">
+        <button onclick="closeModal('subjectModal')" class="secondary-surface px-4 py-2 rounded-full text-xs font-medium">Cancel</button>
+        <button onclick="submitSubjectModal()" class="px-4 py-2 rounded-full text-xs font-medium text-white" style="background-color: var(--accent-blue);">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No native confirm/alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div class="card-surface w-full max-w-sm rounded-2xl p-5 shadow-xl">
+      <h2 id="confirmTitle" class="text-base font-semibold mb-1">Confirm Action</h2>
+      <p id="confirmMessage" class="text-xs mb-5" style="color: var(--text-secondary);"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirmModal')" class="secondary-surface px-4 py-2 rounded-full text-xs font-medium">Cancel</button>
+        <button id="confirmActionBtn" class="px-4 py-2 rounded-full text-xs font-medium text-white bg-red-500">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 left-5 md:left-auto px-4 py-2.5 rounded-full text-xs font-medium text-center shadow-lg opacity-0 pointer-events-none transition-all duration-200 z-50" style="background: var(--text-primary); color: var(--bg-card);"></div>
 
   <script>
-    const STORAGE_KEY = 'apple_study_planner_v1';
+    const STORAGE_KEY = 'clad_planner_state_v2';
 
-    const APPLE_PALETTE = [
+    const PALETTE = [
       '#0071E3', // Blue
       '#34C759', // Green
       '#FF9500', // Orange
@@ -621,46 +336,47 @@
       '#FF3B30'  // Red
     ];
 
+    // Generic, impersonal template data
     const DEFAULT_STATE = {
       disciplines: [
-        { id: 'd1', name: 'Elem. Analisi Reale', color: '#0071E3' },
-        { id: 'd2', name: 'Geometria I', color: '#34C759' },
-        { id: 'd3', name: 'Analisi II', color: '#FF9500' },
-        { id: 'd4', name: 'Algebra I', color: '#AF52DE' },
-        { id: 'd5', name: 'Fisica I', color: '#00C7BE' },
-        { id: 'd6', name: 'Geo. Differenziale', color: '#FF2D55' }
+        { id: 's1', name: 'Subject A', color: '#0071E3' },
+        { id: 's2', name: 'Subject B', color: '#34C759' },
+        { id: 's3', name: 'Subject C', color: '#FF9500' },
+        { id: 's4', name: 'Subject D', color: '#AF52DE' }
       ],
       rows: [
         {
           id: 'r1',
           date: '2026-12-01',
           tasks: {
-            d2: [{ id: 't1', text: 'Ripasso foglio 1 (5 es.)', done: false }],
-            d4: [{ id: 't2', text: 'Lezione 1-2: Gruppi e sottogruppi', done: false }],
-            d6: [{ id: 't3', text: 'Lezione 1: Curve regolari', done: false }]
+            s1: [{ id: 't1', text: 'Review Chapter 1 notes', done: true }],
+            s2: [{ id: 't2', text: 'Complete practice set #1', done: false }]
           }
         },
         {
           id: 'r2',
           date: '2026-12-02',
           tasks: {
-            d3: [{ id: 't4', text: 'Esame vecchio #1 (3 es.)', done: false }],
-            d4: [{ id: 't5', text: 'Foglio 1: es. 1-4', done: false }],
-            d5: [{ id: 't6', text: '3 esercizi cinematica', done: false }]
+            s2: [{ id: 't3', text: 'Summarize key concepts', done: false }],
+            s3: [{ id: 't4', text: 'Prepare outline for Module 2', done: false }],
+            s4: [{ id: 't5', text: 'Read introductory article', done: false }]
           }
         },
         {
           id: 'r3',
           date: '2026-12-03',
           tasks: {
-            d1: [{ id: 't7', text: 'Ripasso domande 1-6', done: false }],
-            d6: [{ id: 't8', text: 'Lezione 2 + Foglio 1 (es. 1-3)', done: false }]
+            s1: [{ id: 't6', text: 'Self-assessment quiz', done: false }],
+            s4: [{ id: 't7', text: 'Draft weekly summary', done: false }]
           }
         }
       ]
     };
 
     let state = loadState();
+    let selectedMobileDiscId = state.disciplines[0]?.id || null;
+    let subjectModalMode = 'add'; // 'add' | 'rename'
+    let subjectToRenameId = null;
 
     function uid(prefix = 'id') {
       return prefix + '_' + Math.random().toString(36).slice(2, 9);
@@ -676,7 +392,7 @@
           }
         }
       } catch (e) {
-        console.error('Errore lettura localStorage:', e);
+        console.error('Storage read error:', e);
       }
       return structuredClone(DEFAULT_STATE);
     }
@@ -689,9 +405,13 @@
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
-      el.classList.add('show');
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2400);
+      el._timer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
     }
 
     function formatWeekday(dateStr) {
@@ -699,38 +419,92 @@
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       if (isNaN(dt)) return '';
-      return dt.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'short' });
+      return dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     }
 
     function sortRowsByDate() {
       state.rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
     }
 
+    function ensureValidMobileSelection() {
+      if (state.disciplines.length === 0) {
+        selectedMobileDiscId = null;
+        return;
+      }
+      const exists = state.disciplines.some((d) => d.id === selectedMobileDiscId);
+      if (!exists) {
+        selectedMobileDiscId = state.disciplines[0].id;
+      }
+    }
+
     function render() {
       sortRowsByDate();
+      ensureValidMobileSelection();
+      renderMobileSelector();
       renderHeader();
       renderBody();
       renderStats();
     }
 
+    function renderMobileSelector() {
+      const bar = document.getElementById('mobileSubjectBar');
+      const pillsContainer = document.getElementById('mobileSubjectPills');
+
+      if (state.disciplines.length === 0) {
+        bar.style.display = 'none';
+        return;
+      } else {
+        bar.style.display = '';
+      }
+
+      pillsContainer.innerHTML = state.disciplines.map((disc) => {
+        const isSelected = disc.id === selectedMobileDiscId;
+        const activeStyle = isSelected
+          ? `background-color: ${disc.color}; color: #FFFFFF; border-color: ${disc.color};`
+          : `background-color: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-subtle);`;
+
+        return `
+          <button
+            onclick="selectMobileColumn('${disc.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1.5 transition active:scale-95"
+            style="${activeStyle}"
+          >
+            <span class="w-2 h-2 rounded-full flex-shrink-0" style="background-color: ${isSelected ? '#FFFFFF' : disc.color};"></span>
+            <span class="break-words text-left">${escapeHtml(disc.name)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMobileColumn(discId) {
+      selectedMobileDiscId = discId;
+      renderMobileSelector();
+      renderBody();
+    }
+
     function renderHeader() {
       const thead = document.getElementById('tableHead');
-      let html = `<tr><th>Data</th>`;
+      let html = `<tr><th class="px-3.5 py-3 text-left text-xs font-semibold">Date</th>`;
       state.disciplines.forEach((disc) => {
         html += `
-          <th>
-            <div class="col-header">
-              <div class="col-title-wrap">
-                <span class="color-dot" style="background:${disc.color}"></span>
+          <th class="px-3.5 py-3 text-left text-xs font-semibold">
+            <div class="flex items-center justify-between gap-2 min-w-[200px]">
+              <div class="flex items-center gap-2 flex-1">
+                <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:${disc.color}"></span>
                 <input
-                  class="col-title-input"
                   type="text"
                   value="${escapeHtml(disc.name)}"
                   onchange="renameDiscipline('${disc.id}', this.value)"
-                  title="Clicca per rinominare la disciplina"
+                  title="Click to rename subject"
+                  class="bg-transparent border border-transparent hover:border-gray-400/40 focus:border-blue-500 rounded px-1.5 py-0.5 text-xs font-semibold w-full focus:outline-none"
                 />
               </div>
-              <button class="btn-danger-subtle" onclick="deleteDiscipline('${disc.id}')" title="Elimina colonna">✕</button>
+              <button
+                onclick="promptDeleteDiscipline('${disc.id}')"
+                class="text-xs px-1.5 py-0.5 rounded hover:bg-red-500/10 hover:text-red-500 transition"
+                style="color: var(--text-tertiary);"
+                title="Delete column"
+              >✕</button>
             </div>
           </th>
         `;
@@ -744,8 +518,18 @@
       if (state.rows.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="${state.disciplines.length + 1}" style="padding: 32px; text-align: center; color: var(--text-secondary);">
-              Nessuna data in calendario. Clicca su <strong>+ Aggiungi Data</strong> o <strong>+ Intervallo Date</strong> per iniziare.
+            <td colspan="${state.disciplines.length + 1}" class="p-8 text-center text-sm" style="color: var(--text-secondary);">
+              No dates scheduled yet. Click <strong>+ Add Date</strong> or <strong>+ Date Range</strong> to get started.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      if (state.disciplines.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="1" class="p-8 text-center text-sm" style="color: var(--text-secondary);">
+              No subjects created yet. Click <strong>+ Subject</strong> to add your first column.
             </td>
           </tr>`;
         return;
@@ -754,32 +538,42 @@
       let html = '';
       state.rows.forEach((row) => {
         html += `<tr>`;
-        // Prima colonna: Data
+        // Date Column
         html += `
-          <td>
-            <div class="date-cell-inner">
-              <div class="date-row-top">
+          <td class="md:px-3.5 md:py-3">
+            <div class="flex md:flex-col items-center md:items-stretch justify-between gap-1">
+              <div class="flex items-center justify-between gap-2">
                 <input
-                  class="date-input"
                   type="date"
                   value="${row.date}"
                   onchange="updateRowDate('${row.id}', this.value)"
+                  class="bg-transparent border border-transparent hover:border-gray-400/40 focus:border-blue-500 rounded px-1 py-0.5 text-xs md:text-sm font-semibold focus:outline-none"
                 />
-                <button class="btn-danger-subtle" onclick="deleteRow('${row.id}')" title="Elimina riga">✕</button>
+                <span class="md:hidden text-xs font-medium" style="color: var(--text-secondary);">${formatWeekday(row.date)}</span>
               </div>
-              <div class="date-weekday">${formatWeekday(row.date)}</div>
+              <div class="flex items-center justify-between">
+                <span class="hidden md:inline text-xs pl-1" style="color: var(--text-secondary);">${formatWeekday(row.date)}</span>
+                <button
+                  onclick="deleteRow('${row.id}')"
+                  class="text-xs px-1.5 py-0.5 rounded hover:bg-red-500/10 hover:text-red-500 transition"
+                  style="color: var(--text-tertiary);"
+                  title="Delete row"
+                >✕</button>
+              </div>
             </div>
           </td>
         `;
 
-        // Colonne Discipline
+        // Subject Columns
         state.disciplines.forEach((disc) => {
           const tasks = (row.tasks && row.tasks[disc.id]) ? row.tasks[disc.id] : [];
-          html += `<td class="task-cell"><div class="task-list">`;
+          const isMobileActive = disc.id === selectedMobileDiscId ? 'mobile-active-col' : '';
+
+          html += `<td class="task-cell ${isMobileActive} md:p-3 md:min-w-[210px]"><div class="flex flex-col gap-1.5 mb-1.5">`;
 
           tasks.forEach((task) => {
             html += `
-              <div class="task-item ${task.done ? 'done' : ''}">
+              <div class="group flex items-start gap-2 secondary-surface px-2.5 py-1.5 rounded-lg text-xs md:text-sm transition ${task.done ? 'opacity-55' : ''}">
                 <input
                   type="checkbox"
                   class="task-checkbox"
@@ -787,12 +581,17 @@
                   onchange="toggleTask('${row.id}', '${disc.id}', '${task.id}')"
                 />
                 <span
-                  class="task-text"
                   contenteditable="true"
                   onblur="editTaskText('${row.id}', '${disc.id}', '${task.id}', this.textContent)"
                   onkeydown="if(event.key==='Enter'){event.preventDefault(); this.blur();}"
+                  class="flex-1 break-words focus:outline-none ${task.done ? 'line-through' : ''}"
                 >${escapeHtml(task.text)}</span>
-                <button class="task-del" onclick="deleteTask('${row.id}', '${disc.id}', '${task.id}')" title="Rimuovi compito">×</button>
+                <button
+                  onclick="deleteTask('${row.id}', '${disc.id}', '${task.id}')"
+                  class="md:opacity-0 md:group-hover:opacity-100 text-sm leading-none px-1 hover:text-red-500 transition"
+                  style="color: var(--text-tertiary);"
+                  title="Remove task"
+                >×</button>
               </div>
             `;
           });
@@ -800,9 +599,9 @@
           html += `</div>
             <input
               type="text"
-              class="add-task-input"
-              placeholder="+ Aggiungi compito..."
+              placeholder="+ Add task..."
               onkeydown="handleNewTaskKey(event, '${row.id}', '${disc.id}', this)"
+              class="w-full bg-transparent border border-dashed border-transparent hover:border-gray-400/40 focus:border-blue-500 rounded-lg px-2 py-1 text-xs focus:outline-none transition"
             />
           </td>`;
         });
@@ -828,13 +627,13 @@
 
       const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
       document.getElementById('statsPills').innerHTML = `
-        <div class="stat-pill">Giorni pianificati: <strong>${state.rows.length}</strong></div>
-        <div class="stat-pill">Discipline: <strong>${state.disciplines.length}</strong></div>
-        <div class="stat-pill">Compiti completati: <strong>${completed} / ${total}</strong> (${pct}%)</div>
+        <div class="card-surface rounded-full px-3 py-1 text-xs" style="color: var(--text-secondary);">Days: <strong style="color: var(--text-primary);">${state.rows.length}</strong></div>
+        <div class="card-surface rounded-full px-3 py-1 text-xs" style="color: var(--text-secondary);">Subjects: <strong style="color: var(--text-primary);">${state.disciplines.length}</strong></div>
+        <div class="card-surface rounded-full px-3 py-1 text-xs" style="color: var(--text-secondary);">Completed: <strong style="color: var(--text-primary);">${completed}/${total}</strong> (${pct}%)</div>
       `;
     }
 
-    // Azioni Rigide & Celle
+    // Row & Date Actions
     function addSingleDate() {
       let nextDate = new Date().toISOString().slice(0, 10);
       if (state.rows.length > 0) {
@@ -848,6 +647,7 @@
       state.rows.push({ id: uid('row'), date: nextDate, tasks: {} });
       saveState();
       render();
+      showToast('Date added');
     }
 
     function formatISODate(dt) {
@@ -870,16 +670,56 @@
       state.rows = state.rows.filter((r) => r.id !== rowId);
       saveState();
       render();
+      showToast('Date removed');
     }
 
-    function addDiscipline() {
-      const name = prompt('Nome della nuova disciplina (es. Algebra II):');
-      if (!name || !name.trim()) return;
-      const color = APPLE_PALETTE[state.disciplines.length % APPLE_PALETTE.length];
-      state.disciplines.push({ id: uid('disc'), name: name.trim(), color });
+    // Subject Modals & Actions
+    function openAddSubjectModal() {
+      subjectModalMode = 'add';
+      subjectToRenameId = null;
+      document.getElementById('subjectModalTitle').textContent = 'Add New Subject';
+      document.getElementById('subjectModalDesc').textContent = 'Enter a name for the new subject column.';
+      const input = document.getElementById('subjectNameInput');
+      input.value = '';
+      openModal('subjectModal');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function openRenameMobileSubject() {
+      const disc = state.disciplines.find((d) => d.id === selectedMobileDiscId);
+      if (!disc) return;
+      subjectModalMode = 'rename';
+      subjectToRenameId = disc.id;
+      document.getElementById('subjectModalTitle').textContent = 'Rename Subject';
+      document.getElementById('subjectModalDesc').textContent = 'Update the title of this subject column.';
+      const input = document.getElementById('subjectNameInput');
+      input.value = disc.name;
+      openModal('subjectModal');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function submitSubjectModal() {
+      const name = document.getElementById('subjectNameInput').value.trim();
+      if (!name) {
+        showToast('Please enter a valid subject name');
+        return;
+      }
+
+      if (subjectModalMode === 'add') {
+        const color = PALETTE[state.disciplines.length % PALETTE.length];
+        const newId = uid('disc');
+        state.disciplines.push({ id: newId, name, color });
+        selectedMobileDiscId = newId;
+        showToast('Subject added');
+      } else if (subjectModalMode === 'rename' && subjectToRenameId) {
+        const disc = state.disciplines.find((d) => d.id === subjectToRenameId);
+        if (disc) disc.name = name;
+        showToast('Subject renamed');
+      }
+
+      closeModal('subjectModal');
       saveState();
       render();
-      showToast('Disciplina aggiunta');
     }
 
     function renameDiscipline(discId, newName) {
@@ -887,19 +727,35 @@
       if (disc && newName.trim()) {
         disc.name = newName.trim();
         saveState();
+        renderMobileSelector();
       }
     }
 
-    function deleteDiscipline(discId) {
-      if (!confirm('Eliminare questa disciplina e tutti i compiti nella sua colonna?')) return;
-      state.disciplines = state.disciplines.filter((d) => d.id !== discId);
-      state.rows.forEach((r) => {
-        if (r.tasks) delete r.tasks[discId];
-      });
-      saveState();
-      render();
+    function promptDeleteDiscipline(discId) {
+      const disc = state.disciplines.find((d) => d.id === discId);
+      if (!disc) return;
+      openConfirmModal(
+        'Delete Subject',
+        `Delete "${disc.name}" and all tasks in this column?`,
+        () => {
+          state.disciplines = state.disciplines.filter((d) => d.id !== discId);
+          state.rows.forEach((r) => {
+            if (r.tasks) delete r.tasks[discId];
+          });
+          saveState();
+          render();
+          showToast('Subject deleted');
+        }
+      );
     }
 
+    function promptDeleteMobileSubject() {
+      if (selectedMobileDiscId) {
+        promptDeleteDiscipline(selectedMobileDiscId);
+      }
+    }
+
+    // Task Actions
     function handleNewTaskKey(event, rowId, discId, inputEl) {
       if (event.key !== 'Enter') return;
       const text = inputEl.value.trim();
@@ -946,22 +802,21 @@
       }
     }
 
-    // Modale Intervallo Date
+    // Date Range Modal
     function openRangeModal() {
-      document.getElementById('rangeStart').value = '2026-12-01';
-      document.getElementById('rangeEnd').value = '2026-12-15';
-      document.getElementById('rangeModal').classList.add('open');
-    }
-
-    function closeRangeModal() {
-      document.getElementById('rangeModal').classList.remove('open');
+      const today = new Date();
+      const nextWeek = new Date();
+      nextWeek.setDate(today.getDate() + 6);
+      document.getElementById('rangeStart').value = formatISODate(today);
+      document.getElementById('rangeEnd').value = formatISODate(nextWeek);
+      openModal('rangeModal');
     }
 
     function generateDateRange() {
       const s = document.getElementById('rangeStart').value;
       const e = document.getElementById('rangeEnd').value;
       if (!s || !e || s > e) {
-        alert('Seleziona un intervallo di date valido.');
+        showToast('Please select a valid date range');
         return;
       }
 
@@ -982,15 +837,16 @@
         curr.setDate(curr.getDate() + 1);
       }
 
-      closeRangeModal();
+      closeModal('rangeModal');
       saveState();
       render();
-      showToast(`Aggiunti ${added} giorni al calendario`);
+      showToast(`Added ${added} day(s) to schedule`);
     }
 
     // Export & Import JSON
     function exportJSON() {
       const payload = {
+        app: 'Cladar Planner',
         exportedAt: new Date().toISOString(),
         version: 1,
         ...state
@@ -1000,12 +856,12 @@
       const a = document.createElement('a');
       const today = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `piano-studio-${today}.json`;
+      a.download = `clad-planner-${today}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('File JSON esportato');
+      showToast('JSON file exported');
     }
 
     function importJSON(event) {
@@ -1016,7 +872,7 @@
         try {
           const data = JSON.parse(e.target.result);
           if (!Array.isArray(data.disciplines) || !Array.isArray(data.rows)) {
-            throw new Error('Struttura JSON non valida');
+            throw new Error('Invalid JSON structure');
           }
           state = {
             disciplines: data.disciplines,
@@ -1024,9 +880,9 @@
           };
           saveState();
           render();
-          showToast('Calendario importato con successo');
+          showToast('Schedule imported successfully');
         } catch (err) {
-          alert('Errore durante l\'importazione del file JSON: ' + err.message);
+          showToast('Import error: ' + err.message);
         } finally {
           event.target.value = '';
         }
@@ -1035,11 +891,35 @@
     }
 
     function resetDemoData() {
-      if (!confirm('Vuoi ripristinare la tabella di esempio iniziale?')) return;
       state = structuredClone(DEFAULT_STATE);
+      selectedMobileDiscId = state.disciplines[0]?.id || null;
       saveState();
       render();
-      showToast('Dati iniziali ripristinati');
+      showToast('Sample schedule restored');
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const btn = document.getElementById('confirmActionBtn');
+      btn.onclick = () => {
+        closeModal('confirmModal');
+        onConfirm();
+      };
+      openModal('confirmModal');
     }
 
     function escapeHtml(str) {
@@ -1050,7 +930,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Avvio
+    // Initialize
     render();
   </script>
 </body>
